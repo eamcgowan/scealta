@@ -1,0 +1,17 @@
+{
+  "name": "scealta",
+  "version": "1.0.0",
+  "description": "Scealta — a self-hosted home for your book club. Zero dependencies.",
+  "main": "src/server.js",
+  "bin": { "scealta": "src/server.js" },
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js --no-open",
+    "test": "node --test --test-concurrency=1 test/",
+    "build": "node build/bundle.js",
+    "build:binary": "node build/bundle.js && node build/sea.js"
+  },
+  "license": "AGPL-3.0-or-later",
+  "private": true
+}

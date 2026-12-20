@@ -1,0 +1,47 @@
+=====================================
+  SCEALTA — a home for your book club
+=====================================
+
+STEP 1.  Double-click the Scealta program in this folder.
+         (On Windows it's "scealta-windows-x64.exe".)
+
+         A black window with some text opens. That's Scealta running.
+         Leave it open! Closing it turns Scealta off.
+
+         Your web browser opens by itself. If it doesn't,
+         open your browser and go to:   http://localhost:8080
+
+STEP 2.  Answer three easy questions (name, your account, your club).
+
+STEP 3.  Go to your club's "Members" page, copy the invite link,
+         and send it to your friends.
+
+That's it. Happy reading!
+
+
+-- IF YOUR COMPUTER COMPLAINS ------------------------------------
+
+Windows says "Windows protected your PC":
+   Click "More info", then "Run anyway".
+   If Windows asks about the firewall, click "Allow" so friends
+   on your Wi-Fi can join.
+
+Mac says it "can't be opened" or is from an "unidentified developer":
+   Right-click (or Control-click) the program, choose "Open",
+   then click "Open" again. You only need to do this once.
+
+Linux:
+   Right-click → Properties → Permissions → "Allow executing as program",
+   or in a terminal:  chmod +x scealta-linux-*  then  ./scealta-linux-*
+
+
+-- GOOD TO KNOW --------------------------------------------------
+
+* Friends on the same Wi-Fi: the black window shows an address like
+  http://192.168.1.20:8080 — that's the one to share.
+* Friends far away: in Scealta, go to Admin → "Let others reach your
+  Scealta". There's a one-click option and a guide.
+* Your data is kept in one folder (shown in the black window).
+  Scealta also backs itself up every night.
+* Forgot your password? Open a terminal in this folder and run:
+      scealta reset-password YOURNAME

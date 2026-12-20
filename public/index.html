@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Scealta</title>
+  <meta name="description" content="Scealta — a home for your book club.">
+  <meta name="theme-color" content="#2f6f5e">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/icon.svg">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/prefs.js"></script>
+</head>
+<body>
+  <a href="#main" class="sr-only">Skip to content</a>
+  <header class="topbar hidden" id="topbar"></header>
+  <main id="main" tabindex="-1"><div class="spinner" aria-label="Loading"></div></main>
+  <nav class="bottom-nav hidden" id="bottomnav" aria-label="Main"></nav>
+  <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+  <noscript><p style="padding:2rem;text-align:center">Scealta needs JavaScript turned on.</p></noscript>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

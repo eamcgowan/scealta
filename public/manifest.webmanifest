@@ -1,0 +1,12 @@
+{
+  "name": "Scealta",
+  "short_name": "Scealta",
+  "description": "A home for your book club.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#faf7f1",
+  "theme_color": "#2f6f5e",
+  "icons": [
+    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

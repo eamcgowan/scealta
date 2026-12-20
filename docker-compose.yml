@@ -1,0 +1,15 @@
+# Run with:  docker compose up -d     then open http://localhost:8080
+services:
+  scealta:
+    build: .
+    # image: ghcr.io/YOUR-NAME/scealta:latest   # use this instead of "build" once you publish an image
+    container_name: scealta
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    volumes:
+      - scealta-data:/data
+    environment:
+      - TZ=Europe/Dublin   # your time zone, so reminder emails show local times
+volumes:
+  scealta-data:
