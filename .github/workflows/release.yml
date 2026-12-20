@@ -19,9 +19,27 @@ jobs:
         with: { node-version: 26 }
       - run: npm test
 
-  binaries:
+  create-release:
+    if: startsWith(github.ref, 'refs/tags/')
     needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 26 }
+      - run: npm run build   # single-file scealta.cjs for people who already have Node
+      - name: Create the release (build jobs add their downloads to it)
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          gh release create "$GITHUB_REF_NAME" --verify-tag --title "Scealta $GITHUB_REF_NAME" \
+            --notes "Download the zip for your computer, unzip it, and double-click Scealta. See START-HERE.txt inside. Docker: \`docker run -d -p 8080:8080 -v scealta:/data ghcr.io/${{ github.repository }}:$GITHUB_REF_NAME\`" \
+            dist/scealta.cjs install.sh install.ps1
+
+  binaries:
+    needs: [test, create-release]
+    if: ${{ !cancelled() && needs.test.result == 'success' && needs.create-release.result != 'failure' }}
     strategy:
+      fail-fast: false
       matrix:
         include:
           - { os: ubuntu-latest,    name: linux-x64 }
@@ -39,12 +57,19 @@ jobs:
         shell: bash
         run: |
           mkdir -p out/Scealta
-          cp dist/scealta-* out/Scealta/ 2>/dev/null || true
+          cp dist/scealta-* out/Scealta/
           rm -f out/Scealta/*.json out/Scealta/*.cjs
           cp docs/START-HERE.txt out/Scealta/
           cd out
           if [ "$RUNNER_OS" = "Windows" ]; then 7z a "../scealta-${{ matrix.name }}.zip" Scealta >/dev/null; else zip -qr "../scealta-${{ matrix.name }}.zip" Scealta; fi
-      - uses: actions/upload-artifact@v4
+      - name: Add to the release
+        if: startsWith(github.ref, 'refs/tags/')
+        shell: bash
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: gh release upload "$GITHUB_REF_NAME" "scealta-${{ matrix.name }}.zip" --clobber
+      - name: Keep as a build artifact (manual runs)
+        if: ${{ !startsWith(github.ref, 'refs/tags/') }}
+        uses: actions/upload-artifact@v4
         with:
           name: scealta-${{ matrix.name }}
           path: scealta-${{ matrix.name }}.zip
@@ -69,20 +94,3 @@ jobs:
           tags: |
             ghcr.io/${{ github.repository }}:latest
             ghcr.io/${{ github.repository }}:${{ github.ref_name }}
-
-  release:
-    if: startsWith(github.ref, 'refs/tags/')
-    needs: [binaries, docker]
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - run: npm run build   # single-file scealta.cjs for people who already have Node
-      - uses: actions/download-artifact@v4
-        with: { path: zips, merge-multiple: true }
-      - uses: softprops/action-gh-release@v2
-        with:
-          files: |
-            zips/*.zip
-            dist/scealta.cjs
-            install.sh
-            install.ps1
