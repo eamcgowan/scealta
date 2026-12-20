@@ -1,5 +1,5 @@
 # Builds the double-click programs for Windows, Mac and Linux, plus a Docker image,
-# whenever you push a tag like v1.0.0.
+# whenever you push a tag like v0.0.1.
 name: release
 on:
   push:

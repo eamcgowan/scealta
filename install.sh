@@ -3,7 +3,7 @@
 #   curl -fsSL https://github.com/REPO/releases/latest/download/install.sh | sh
 #   … | sh -s -- --service     (also start Scealta automatically when the computer starts — Linux)
 set -e
-REPO="${SCEALTA_REPO:-YOUR-GITHUB-NAME/scealta}"   # ← set this to where Scealta is published
+REPO="${SCEALTA_REPO:-eamcgowan/scealta}"   # ← set this to where Scealta is published
 DEST="${SCEALTA_HOME:-$HOME/Scealta}"
 
 say() { printf '\033[1;32m==>\033[0m %s\n' "$1"; }

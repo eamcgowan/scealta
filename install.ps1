@@ -2,7 +2,7 @@
 #   Right-click Start → "Terminal" (or PowerShell), then paste:
 #   irm https://github.com/REPO/releases/latest/download/install.ps1 | iex
 $ErrorActionPreference = 'Stop'
-$Repo = if ($env:SCEALTA_REPO) { $env:SCEALTA_REPO } else { 'YOUR-GITHUB-NAME/scealta' }   # ← set to where Scealta is published
+$Repo = if ($env:SCEALTA_REPO) { $env:SCEALTA_REPO } else { 'eamcgowan/scealta' }   # ← set to where Scealta is published
 $Dest = Join-Path $env:LOCALAPPDATA 'Scealta'
 
 Write-Host '==> Downloading Scealta…' -ForegroundColor Green

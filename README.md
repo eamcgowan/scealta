@@ -20,18 +20,18 @@ Leave the black window open while you use it. `START-HERE.txt` in the zip explai
 ### ⌨️ Option B: One line in a terminal
 ```sh
 # Mac / Linux
-curl -fsSL https://github.com/YOUR-GITHUB-NAME/scealta/releases/latest/download/install.sh | sh
+curl -fsSL https://github.com/eamcgowan/scealta/releases/latest/download/install.sh | sh
 # …and to have it start automatically when a Linux computer boots:
-curl -fsSL https://github.com/YOUR-GITHUB-NAME/scealta/releases/latest/download/install.sh | sh -s -- --service
+curl -fsSL https://github.com/eamcgowan/scealta/releases/latest/download/install.sh | sh -s -- --service
 ```
 ```powershell
 # Windows (PowerShell)
-irm https://github.com/YOUR-GITHUB-NAME/scealta/releases/latest/download/install.ps1 | iex
+irm https://github.com/eamcgowan/scealta/releases/latest/download/install.ps1 | iex
 ```
 
 ### 🐳 Option C: Docker (servers, NAS, Raspberry Pi)
 ```sh
-docker run -d --name scealta --restart unless-stopped -p 8080:8080 -v scealta:/data ghcr.io/YOUR-GITHUB-NAME/scealta
+docker run -d --name scealta --restart unless-stopped -p 8080:8080 -v scealta:/data ghcr.io/eamcgowan/scealta
 ```
 Or `docker compose up -d` with the included `docker-compose.yml`.
 
@@ -119,11 +119,9 @@ npm test              # unit + end-to-end API tests
 npm run build         # dist/scealta.cjs, a single file with the web app baked in
 npm run build:binary  # standalone program for this OS (needs Node 25.5+)
 ```
-Push a tag like `v1.0.0` and GitHub Actions builds the Windows, Mac and Linux programs plus a multi-arch Docker image, then attaches them to a release.
+Push a tag like `v0.0.1` and GitHub Actions builds the Windows, Mac and Linux programs plus a multi-arch Docker image, then attaches them to a release.
 
 Layout: `src/` is the server (plain Node, no framework). `src/routes/` holds the API. `public/` is the web app (plain ES modules, no build step). `test/` holds the tests.
-
-Before publishing, replace `YOUR-GITHUB-NAME` in `README.md`, `install.sh` and `install.ps1`.
 
 ## License
 AGPL-3.0-or-later. You can use it, change it and share it. If you run a modified version for others, share your changes too.
